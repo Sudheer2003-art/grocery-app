@@ -1,0 +1,33 @@
+{% extends 'layout.html' %}
+
+{% block body %}
+    <div class="p-4 mb-4 bg-light rounded-3">
+        <div class="container-fluid py-5">
+            <h1 class="display-5 fw-bold">Fresh Groceries, Delivered Fast</h1>
+            <p class="col-md-8 fs-4">Browse products from the best local vendors, all in one place.</p>
+        </div>
+    </div>
+
+    <h2>Our Products</h2>
+    <div class="row row-cols-1 row-cols-md-4 g-4">
+        {% for product in products %}
+            <div class="col">
+                <div class="card h-100">
+                    <img src="{{ product.image_url or url_for('static', filename='images/default_product.png') }}" class="card-img-top" alt="{{ product.name }}">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ product.name }}</h5>
+                        <p class="card-text text-muted small">From: {{ product.store_name }}</p>
+                        <p class="card-text fs-5 fw-bold">${{ "%.2f"|format(product.price) }}</p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0">
+                        <a href="#" class="btn btn-success w-100">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="col-12">
+                <p class="text-center">No products are available at the moment. Please check back later.</p>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}
